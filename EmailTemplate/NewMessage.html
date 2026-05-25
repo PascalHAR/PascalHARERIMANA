@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>New Message — Portfolio</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: #f4f6ff;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222;
+      }
+
+      .email-wrapper {
+        width: 100%;
+        padding: 24px 12px;
+      }
+
+      .email-card {
+        max-width: 600px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid #eaeaea;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      /* HEADER */
+      .email-header {
+        padding: 26px;
+        text-align: center;
+        background: linear-gradient(135deg, #4f46e5, #6c63ff);
+        color: #fff;
+      }
+
+      .header-avatar {
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        margin: 0 auto 10px;
+        line-height: 58px;
+        font-weight: bold;
+      }
+
+      .header-title {
+        font-size: 20px;
+        font-weight: 700;
+      }
+
+      .header-subtitle {
+        font-size: 13px;
+        opacity: 0.9;
+        margin-top: 6px;
+      }
+
+      /* BODY */
+      .email-body {
+        padding: 24px;
+      }
+
+      .alert {
+        background: #fff4e5;
+        border-left: 4px solid #ff9800;
+        padding: 10px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #7a4b00;
+        margin-bottom: 18px;
+      }
+
+      .info {
+        margin-bottom: 12px;
+        font-size: 14px;
+      }
+
+      .label {
+        font-weight: bold;
+        color: #555;
+      }
+
+      .value {
+        color: #222;
+      }
+
+      .message-box {
+        margin-top: 14px;
+        padding: 14px;
+        background: #f7f7ff;
+        border-left: 4px solid #6c63ff;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #333;
+        line-height: 1.6;
+        white-space: pre-line;
+      }
+
+      /* SIGNATURE */
+      .signature {
+        margin-top: 22px;
+        padding-top: 16px;
+        border-top: 1px solid #eee;
+      }
+
+      .sig-text {
+        font-size: 13px;
+        color: #777;
+        margin-bottom: 6px;
+      }
+
+      .sig-name {
+        font-size: 16px;
+        font-weight: bold;
+        color: #111;
+      }
+
+      .sig-role {
+        font-size: 13px;
+        color: #666;
+      }
+
+      /* FOOTER */
+      .footer {
+        text-align: center;
+        font-size: 12px;
+        color: #888;
+        padding: 14px;
+        background: #fafafa;
+        border-top: 1px solid #eee;
+      }
+
+      /* MOBILE */
+      @media (max-width: 600px) {
+        .email-body,
+        .email-header {
+          padding: 18px !important;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="email-wrapper">
+      <div class="email-card">
+        <!-- HEADER -->
+        <div class="email-header">
+          <div class="header-avatar">PM</div>
+          <div class="header-title">New Message Received</div>
+          <div class="header-subtitle">Portfolio Contact Notification</div>
+        </div>
+
+        <!-- BODY -->
+        <div class="email-body">
+          <div class="alert">
+            ⚠️ This is an automated notification — a new message was submitted
+            via your portfolio.
+          </div>
+
+          <div class="info">
+            <span class="label">From:</span>
+            <span class="value">{{name}}</span>
+          </div>
+
+          <div class="info">
+            <span class="label">Email:</span>
+            <span class="value">{{email}}</span>
+          </div>
+
+          <div class="info">
+            <span class="label">Subject:</span>
+            <span class="value">{{subject}}</span>
+          </div>
+
+          <div class="message-box">{{message}}</div>
+
+          <!-- SIGNATURE -->
+          <div class="signature">
+            <div class="sig-text">Warm Regards,</div>
+            <div class="sig-name">Portfolio System</div>
+            <div class="sig-role">Automated Notification Service</div>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">© 2026 Pascal HARERIMANA — All Rights Reserved</div>
+      </div>
+    </div>
+  </body>
+</html>

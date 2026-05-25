@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Message Received — Pascal HARERIMANA</title>
+
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        margin: 0;
+        padding: 0;
+        background: #f5f7ff;
+        font-family: Arial, Helvetica, sans-serif;
+        color: #222;
+      }
+
+      .preview-text {
+        display: none !important;
+      }
+
+      /* WRAPPER */
+      .email-wrapper {
+        width: 100%;
+        padding: 24px 12px;
+      }
+
+      /* CARD */
+      .email-card {
+        max-width: 600px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        border: 1px solid #eee;
+      }
+
+      /* HEADER (NEW MODERN BACKGROUND) */
+      .email-header {
+        padding: 28px;
+        text-align: center;
+        background: linear-gradient(135deg, #6c63ff, #8a7dff);
+        color: #fff;
+      }
+
+      .header-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.2);
+        margin: 0 auto 10px;
+        line-height: 60px;
+        font-weight: bold;
+        color: #fff;
+        backdrop-filter: blur(10px);
+      }
+
+      .header-logo-text {
+        font-size: 12px;
+        letter-spacing: 1px;
+        opacity: 0.9;
+      }
+
+      .header-title {
+        font-size: 22px;
+        font-weight: 700;
+        margin-top: 10px;
+      }
+
+      .header-subtitle {
+        font-size: 13px;
+        opacity: 0.9;
+        margin-top: 6px;
+      }
+
+      /* BODY */
+      .email-body {
+        padding: 24px;
+      }
+
+      .greeting {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+
+      .greeting span {
+        color: #6c63ff;
+      }
+
+      .body-text {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #444;
+        margin-bottom: 16px;
+      }
+
+      /* HIGHLIGHT */
+      .highlight-box {
+        background: #f3f1ff;
+        border-left: 4px solid #6c63ff;
+        padding: 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #333;
+        margin: 18px 0;
+      }
+
+      /* DO NOT REPLY NOTICE */
+      .notice {
+        background: #fff3cd;
+        border: 1px solid #ffeeba;
+        color: #856404;
+        padding: 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        margin: 18px 0;
+        font-weight: 500;
+      }
+
+      /* CTA */
+      .cta-wrap {
+        text-align: center;
+        margin: 22px 0;
+      }
+
+      .cta-btn {
+        display: inline-block;
+        padding: 12px 26px;
+        background: #6c63ff;
+        color: #fff !important;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14px;
+      }
+
+      /* SIGNATURE */
+      .signature {
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid #eee;
+      }
+
+      .sig-text {
+        font-size: 13px;
+        color: #777;
+        margin-bottom: 6px;
+      }
+
+      .sig-name {
+        font-weight: bold;
+        font-size: 16px;
+        color: #111;
+      }
+
+      .sig-role {
+        font-size: 13px;
+        color: #666;
+      }
+
+      /* FOOTER */
+      .email-footer {
+        padding: 16px;
+        text-align: center;
+        font-size: 12px;
+        color: #888;
+        border-top: 1px solid #eee;
+        background: #fafafa;
+      }
+
+      /* MOBILE */
+      @media (max-width: 600px) {
+        .email-body,
+        .email-header {
+          padding: 18px !important;
+        }
+
+        .cta-btn {
+          width: 100%;
+          display: block;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <span class="preview-text">
+      Message received — auto confirmation email.
+    </span>
+
+    <div class="email-wrapper">
+      <div class="email-card">
+        <!-- HEADER -->
+        <div class="email-header">
+          <div class="header-avatar">PH</div>
+          <div class="header-logo-text">Pascal HARERIMANA</div>
+          <div class="header-title">Message Received</div>
+          <div class="header-subtitle">I’ll respond within 24 hours</div>
+        </div>
+
+        <!-- BODY -->
+        <div class="email-body">
+          <div class="greeting">Hello, <span>{{name}}</span> 👋</div>
+
+          <p class="body-text">
+            I’ve received your message and I truly appreciate you reaching out.
+          </p>
+
+          <div class="highlight-box">
+            I personally review every message and will respond as soon as
+            possible.
+          </div>
+
+          <!-- NOTICE (DO NOT REPLY) -->
+          <div class="notice">
+            ⚠️ This is an automated message. Please do not reply to this email.
+          </div>
+
+          <div class="cta-wrap">
+            <a class="cta-btn" href="https://your-portfolio-url.com">
+              View Portfolio
+            </a>
+          </div>
+
+          <!-- SIGNATURE -->
+          <div class="signature">
+            <div class="sig-text">Warm Regards,</div>
+            <div class="sig-name">Pascal HARERIMANA</div>
+            <div class="sig-role">Software Engineer</div>
+          </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="email-footer">© 2026 Pascal HARERIMANA</div>
+      </div>
+    </div>
+  </body>
+</html>

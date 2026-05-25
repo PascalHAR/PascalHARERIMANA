@@ -1,0 +1,56 @@
+/* Pascal HARERIMANA Portfolio — Shared Stylesheet */
+:root {
+  --bg: #0a0a0f;
+  --bg2: #111118;
+  --bg3: #18181f;
+  --surface: #1e1e28;
+  --surface2: #25252f;
+  --border: rgba(255, 255, 255, 0.07);
+  --border2: rgba(255, 255, 255, 0.12);
+  --text: #f0f0f5;
+  --text2: #9999aa;
+  --accent: #7c6dfa;
+  --accent2: #a394ff;
+  --accent-glow: rgba(124, 109, 250, 0.25);
+  --teal: #2dd4bf;
+  --teal-dim: rgba(45, 212, 191, 0.15);
+  --coral: #ff6b6b;
+  --gold: #fbbf24;
+  --radius: 16px;
+  --radius-sm: 10px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+[data-theme="light"] {
+  --bg: #f5f5ff;
+  --bg2: #ededfa;
+  --bg3: #e8e8f5;
+  --surface: #ffffff;
+  --surface2: #f0f0fb;
+  --border: rgba(0, 0, 0, 0.08);
+  --border2: rgba(0, 0, 0, 0.14);
+  --text: #14141e;
+  --text2: #555568;
+  --accent: #5b4de0;
+  --accent2: #7c6dfa;
+  --accent-glow: rgba(91, 77, 224, 0.15);
+  --teal: #0d9488;
+  --teal-dim: rgba(13, 148, 136, 0.12);
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+}

@@ -1,0 +1,1196 @@
+<!--Developed BY Pascal HARERIMANA-->
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <title>Skills | Pascal HARERIMANA</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="icon" type="image/png" href="image/profile_image.ico" />
+    <link rel="icon" href="image/ico.ico" type="image/x-icon" />
+    <style>
+      /* ── TOKENS ── */
+      :root {
+        --bg: #0a0a0f;
+        --bg2: #111118;
+        --bg3: #18181f;
+        --surface: #1e1e28;
+        --surface2: #25252f;
+        --border: rgba(255, 255, 255, 0.07);
+        --border2: rgba(255, 255, 255, 0.12);
+        --text: #f0f0f5;
+        --text2: #9999aa;
+        --accent: #7c6dfa;
+        --accent2: #a394ff;
+        --accent-glow: rgba(124, 109, 250, 0.25);
+        --teal: #2dd4bf;
+        --teal-dim: rgba(45, 212, 191, 0.15);
+        --coral: #ff6b6b;
+        --gold: #fbbf24;
+        --radius: 16px;
+        --radius-sm: 10px;
+        --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      [data-theme="light"] {
+        --bg: #f5f5ff;
+        --bg2: #ededfa;
+        --bg3: #e8e8f5;
+        --surface: #ffffff;
+        --surface2: #f0f0fb;
+        --border: rgba(0, 0, 0, 0.08);
+        --border2: rgba(0, 0, 0, 0.14);
+        --text: #14141e;
+        --text2: #555568;
+        --accent: #5b4de0;
+        --accent2: #7c6dfa;
+        --accent-glow: rgba(91, 77, 224, 0.15);
+        --teal: #0d9488;
+        --teal-dim: rgba(13, 148, 136, 0.12);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "DM Sans", sans-serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+        overflow-x: hidden;
+      }
+
+      /* Noise + mesh */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 0;
+        opacity: 0.4;
+      }
+      .mesh-bg {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background:
+          radial-gradient(
+            ellipse 60% 40% at 10% 10%,
+            rgba(124, 109, 250, 0.12) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 50% 40% at 90% 80%,
+            rgba(45, 212, 191, 0.08) 0%,
+            transparent 60%
+          );
+      }
+
+      /* ── PAGE LOADER ── */
+      #loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        background: var(--bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          opacity 0.5s ease,
+          visibility 0.5s ease;
+      }
+
+      #loader.hidden {
+        opacity: 0;
+        visibility: hidden;
+      }
+
+      .loader-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      /* CIRCULAR RING (ROTATING ONLY BORDER) */
+      .loader-ring {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        position: relative;
+
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ROTATING BORDER ONLY */
+      .loader-ring::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        border: 3px solid var(--border2);
+        border-top-color: var(--accent);
+        animation: spin 0.8s linear infinite;
+      }
+
+      /* STATIC IMAGE INSIDE */
+      .loader-ring img {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        object-fit: cover;
+        position: relative;
+        z-index: 2;
+
+        /* ensures image never spins */
+        animation: none;
+      }
+
+      /* LOADER TEXT */
+      .loader-text {
+        font-family: "Syne", sans-serif;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--text2);
+        letter-spacing: 0.1em;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* ── HEADER ── */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 2.5rem;
+        background: rgba(10, 10, 15, 0.75);
+        backdrop-filter: blur(20px) saturate(1.8);
+        border-bottom: 1px solid var(--border);
+        transition: var(--transition);
+      }
+      [data-theme="light"] header {
+        background: rgba(245, 245, 255, 0.85);
+      }
+      .logo {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.15rem;
+        color: var(--text);
+        text-decoration: none;
+        letter-spacing: -0.02em;
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      nav ul {
+        display: flex;
+        gap: 0.25rem;
+        list-style: none;
+      }
+      nav ul li a {
+        font-size: 0.875rem;
+        font-weight: 400;
+        color: var(--text2);
+        text-decoration: none;
+        padding: 0.5rem 0.85rem;
+        border-radius: var(--radius-sm);
+        transition: var(--transition);
+      }
+      nav ul li a:hover,
+      nav ul li a.active {
+        color: var(--text);
+        background: var(--surface2);
+      }
+      .header-right {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .theme-toggle {
+        background: var(--surface);
+        border: 1px solid var(--border2);
+        color: var(--text2);
+        cursor: pointer;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.9rem;
+        transition: var(--transition);
+      }
+      .theme-toggle:hover {
+        color: var(--accent);
+        border-color: var(--accent);
+      }
+      .menu-toggle {
+        display: none;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+        color: var(--text);
+      }
+      .hamburger,
+      .hamburger::before,
+      .hamburger::after {
+        display: block;
+        width: 22px;
+        height: 2px;
+        background: currentColor;
+        border-radius: 2px;
+        transition: var(--transition);
+      }
+      .hamburger {
+        position: relative;
+      }
+      .hamburger::before,
+      .hamburger::after {
+        content: "";
+        position: absolute;
+        left: 0;
+      }
+      .hamburger::before {
+        top: -6px;
+      }
+      .hamburger::after {
+        top: 6px;
+      }
+      .menu-toggle[aria-expanded="true"] .hamburger {
+        background: transparent;
+      }
+      .menu-toggle[aria-expanded="true"] .hamburger::before {
+        transform: rotate(45deg);
+        top: 0;
+      }
+      .menu-toggle[aria-expanded="true"] .hamburger::after {
+        transform: rotate(-45deg);
+        top: 0;
+      }
+
+      /* ── PAGE HERO ── */
+      .page-hero {
+        position: relative;
+        z-index: 1;
+        padding: 9rem 2.5rem 4rem;
+        text-align: center;
+      }
+      .section-label {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--accent);
+        margin-bottom: 1rem;
+      }
+      .section-label::before {
+        content: "";
+        display: block;
+        width: 20px;
+        height: 1px;
+        background: var(--accent);
+      }
+      .page-hero h1 {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(2rem, 5vw, 3.5rem);
+        font-weight: 800;
+        letter-spacing: -0.03em;
+        margin-bottom: 1rem;
+      }
+      .page-hero p {
+        color: var(--text2);
+        max-width: 520px;
+        margin: 0 auto;
+      }
+
+      /* ── MAIN CONTENT ── */
+      .skills-wrap {
+        position: relative;
+        z-index: 1;
+        padding: 2rem 2.5rem 6rem;
+      }
+      .container {
+        max-width: 1100px;
+        margin: 0 auto;
+      }
+
+      /* ── CATEGORY TABS ── */
+      .category-tabs {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-bottom: 3rem;
+      }
+      .tab-btn {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text2);
+        font-family: "DM Sans", sans-serif;
+        font-size: 0.8rem;
+        font-weight: 500;
+        cursor: pointer;
+        padding: 0.45rem 1.1rem;
+        border-radius: 999px;
+        transition: var(--transition);
+      }
+      .tab-btn:hover {
+        border-color: var(--accent2);
+        color: var(--accent2);
+      }
+      .tab-btn.active {
+        background: var(--accent);
+        border-color: var(--accent);
+        color: #fff;
+        box-shadow: 0 0 20px var(--accent-glow);
+      }
+
+      /* ── TWO-COLUMN LAYOUT ── */
+      .skills-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        align-items: start;
+      }
+
+      /* ── SKILL BAR CARD ── */
+      .skill-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.6rem;
+        transition: var(--transition);
+        position: relative;
+        overflow: hidden;
+      }
+      .skill-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: linear-gradient(90deg, var(--accent), var(--teal));
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: var(--transition);
+      }
+      .skill-card:hover {
+        border-color: var(--border2);
+        transform: translateY(-3px);
+        box-shadow: 0 16px 48px rgba(0, 0, 0, 0.22);
+      }
+      .skill-card:hover::before {
+        transform: scaleX(1);
+      }
+
+      .skill-top {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.25rem;
+      }
+      .skill-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: var(--radius-sm);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        flex-shrink: 0;
+        background: var(--accent-glow);
+        border: 1px solid rgba(124, 109, 250, 0.2);
+        color: var(--accent);
+      }
+      .skill-icon.teal {
+        background: var(--teal-dim);
+        border-color: rgba(45, 212, 191, 0.2);
+        color: var(--teal);
+      }
+      .skill-icon.gold {
+        background: rgba(251, 191, 36, 0.12);
+        border-color: rgba(251, 191, 36, 0.2);
+        color: var(--gold);
+      }
+      .skill-icon.coral {
+        background: rgba(255, 107, 107, 0.12);
+        border-color: rgba(255, 107, 107, 0.2);
+        color: var(--coral);
+      }
+
+      .skill-meta {
+        flex: 1;
+      }
+      .skill-name {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 0.98rem;
+        margin-bottom: 0.15rem;
+      }
+      .skill-sub {
+        font-size: 0.78rem;
+        color: var(--text2);
+      }
+
+      .skill-value-wrap {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: var(--accent);
+        line-height: 1;
+      }
+
+      /* Progress bar */
+      .progress-track {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--surface2);
+        overflow: hidden;
+      }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--accent), var(--teal));
+        transition: none;
+        position: relative;
+      }
+      .progress-fill::after {
+        content: "";
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #fff;
+        box-shadow: 0 0 8px var(--accent);
+        opacity: 0;
+        transition: opacity 0.3s;
+      }
+      .skill-card:hover .progress-fill::after {
+        opacity: 1;
+      }
+
+      /* ── TECH PILLS SECTION ── */
+      .tech-section {
+        margin-top: 3.5rem;
+      }
+      .tech-title {
+        font-family: "Syne", sans-serif;
+        font-weight: 700;
+        font-size: 1.1rem;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+      .tech-title::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: linear-gradient(90deg, var(--border2), transparent);
+      }
+      .tech-groups {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+      .tech-group {
+      }
+      .tech-group-label {
+        font-size: 0.72rem;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text2);
+        margin-bottom: 0.75rem;
+      }
+      .tech-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.4rem 0.9rem;
+        border-radius: 999px;
+        font-size: 0.8rem;
+        font-weight: 500;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--text2);
+        transition: var(--transition);
+      }
+      .pill i {
+        font-size: 0.85rem;
+      }
+      .pill:hover {
+        border-color: var(--accent);
+        color: var(--accent);
+        transform: translateY(-2px);
+      }
+      .pill.accent {
+        border-color: rgba(124, 109, 250, 0.3);
+        color: var(--accent2);
+        background: var(--accent-glow);
+      }
+      .pill.teal {
+        border-color: rgba(45, 212, 191, 0.3);
+        color: var(--teal);
+        background: var(--teal-dim);
+      }
+      .pill.gold {
+        border-color: rgba(251, 191, 36, 0.3);
+        color: var(--gold);
+        background: rgba(251, 191, 36, 0.1);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        position: relative;
+        z-index: 1;
+        background: var(--bg);
+        border-top: 1px solid var(--border);
+        text-align: center;
+        padding: 2rem;
+        color: var(--text2);
+        font-size: 0.875rem;
+      }
+
+      /* ── WHATSAPP ── */
+      .whatsapp-float {
+        position: fixed;
+        bottom: 1.75rem;
+        right: 1.75rem;
+        z-index: 200;
+        width: 52px;
+        height: 52px;
+        background: #25d366;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 1.5rem;
+        box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+        text-decoration: none;
+        transition: var(--transition);
+      }
+      .whatsapp-float:hover {
+        transform: scale(1.1);
+        box-shadow: 0 8px 30px rgba(37, 211, 102, 0.5);
+      }
+
+      /* ── REVEAL ── */
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px);
+        transition:
+          opacity 0.65s ease,
+          transform 0.65s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 900px) {
+        .skills-layout {
+          grid-template-columns: 1fr;
+        }
+      }
+      @media (max-width: 768px) {
+        header {
+          padding: 1rem 1.25rem;
+        }
+        .menu-toggle {
+          display: flex;
+        }
+        nav {
+          display: none;
+          position: fixed;
+          top: 65px;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          padding: 2rem 1.5rem;
+          border-top: 1px solid var(--border);
+          flex-direction: column;
+        }
+        nav.open {
+          display: flex;
+        }
+        nav ul {
+          flex-direction: column;
+          gap: 0.5rem;
+        }
+        nav ul li a {
+          font-size: 1.1rem;
+          padding: 0.75rem 1rem;
+          color: #ffffff;
+        }
+        .page-hero {
+          padding: 8rem 1.25rem 3rem;
+        }
+        .skills-wrap {
+          padding: 1.5rem 1.25rem 4rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mesh-bg"></div>
+
+    <!-- LOADER -->
+    <div id="loader">
+      <div class="loader-inner">
+        <div class="loader-ring">
+          <img src="image/profile_image.jpg" alt="Loader" />
+        </div>
+        <div class="loader-text">PH Portfolio</div>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <header>
+      <a href="index.html" class="logo">Pascal<span>.</span></a>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        aria-label="Open menu"
+        aria-expanded="false"
+      >
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+
+      <nav id="main-nav">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="skills.html" class="active">Skills</a></li>
+          <li><a href="project.html">Projects</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-right">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="fas fa-sun" id="themeIcon"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="section-label reveal">What I Know</div>
+      <h1 class="reveal" style="transition-delay: 0.1s">My Skills</h1>
+      <p class="reveal" style="transition-delay: 0.2s">
+        Core technical skills and proficiency levels. Bars animate on scroll —
+        hover a card to see more detail.
+      </p>
+    </div>
+
+    <!-- SKILLS CONTENT -->
+    <div class="skills-wrap">
+      <div class="container">
+        <!-- Category tabs -->
+        <div class="category-tabs reveal" style="transition-delay: 0.25s">
+          <button class="tab-btn active" data-cat="all">All Skills</button>
+          <button class="tab-btn" data-cat="frontend">Frontend</button>
+          <button class="tab-btn" data-cat="backend">Backend</button>
+          <button class="tab-btn" data-cat="mobile">Mobile</button>
+          <button class="tab-btn" data-cat="infra">Infrastructure</button>
+        </div>
+
+        <!-- Skill bars grid -->
+        <div class="skills-layout" id="skillsGrid">
+          <!-- Software Engineering -->
+          <div
+            class="skill-card reveal"
+            data-cat="backend frontend"
+            style="transition-delay: 0.05s"
+            data-percent="95"
+          >
+            <div class="skill-top">
+              <div class="skill-icon"><i class="fas fa-code"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">Software Engineering</div>
+                <div class="skill-sub">
+                  Architecture · Design Patterns · Best Practices
+                </div>
+              </div>
+              <div class="skill-value-wrap">
+                <span class="skill-val">0%</span>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Node.js -->
+          <div
+            class="skill-card reveal"
+            data-cat="backend"
+            style="transition-delay: 0.1s"
+            data-percent="90"
+          >
+            <div class="skill-top">
+              <div class="skill-icon teal"><i class="fab fa-node-js"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">Node.js</div>
+                <div class="skill-sub">
+                  Express · REST APIs · Authentication
+                </div>
+              </div>
+              <div class="skill-value-wrap">
+                <span class="skill-val">0%</span>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- React -->
+          <div
+            class="skill-card reveal"
+            data-cat="frontend"
+            style="transition-delay: 0.15s"
+            data-percent="92"
+          >
+            <div class="skill-top">
+              <div class="skill-icon"><i class="fab fa-react"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">React</div>
+                <div class="skill-sub">Hooks · Context · Component Design</div>
+              </div>
+              <div class="skill-value-wrap">
+                <span class="skill-val">0%</span>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Flutter -->
+          <div
+            class="skill-card reveal"
+            data-cat="mobile"
+            style="transition-delay: 0.2s"
+            data-percent="85"
+          >
+            <div class="skill-top">
+              <div class="skill-icon coral">
+                <i class="fas fa-mobile-alt"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">Flutter</div>
+                <div class="skill-sub">Cross-platform · Dart · Mobile UI</div>
+              </div>
+              <div class="skill-value-wrap">
+                <span class="skill-val">0%</span>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- HTML / CSS / JS -->
+          <div
+            class="skill-card reveal"
+            data-cat="frontend"
+            style="transition-delay: 0.25s"
+            data-percent="88"
+          >
+            <div class="skill-top">
+              <div class="skill-icon gold"><i class="fab fa-html5"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">Web — HTML / CSS / JS</div>
+                <div class="skill-sub">
+                  Animations · Responsive · Accessibility
+                </div>
+              </div>
+              <div class="skill-value-wrap">
+                <span class="skill-val">0%</span>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Networking -->
+          <div
+            class="skill-card reveal"
+            data-cat="infra"
+            style="transition-delay: 0.3s"
+            data-percent="80"
+          >
+            <div class="skill-top">
+              <div class="skill-icon teal">
+                <i class="fas fa-network-wired"></i>
+              </div>
+              <div class="skill-meta">
+                <div class="skill-name">Networking</div>
+                <div class="skill-sub">Routing · Switching · Monitoring</div>
+              </div>
+              <div class="skill-value-wrap">
+                <span class="skill-val">0%</span>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- SQL & Databases -->
+          <div
+            class="skill-card reveal"
+            data-cat="backend"
+            style="transition-delay: 0.35s"
+            data-percent="86"
+          >
+            <div class="skill-top">
+              <div class="skill-icon"><i class="fas fa-database"></i></div>
+              <div class="skill-meta">
+                <div class="skill-name">SQL & Databases</div>
+                <div class="skill-sub">MySQL · Schema Design · Queries</div>
+              </div>
+              <div class="skill-value-wrap">
+                <span class="skill-val">0%</span>
+              </div>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill"></div>
+            </div>
+          </div>
+        </div>
+        <!-- /skills-layout -->
+
+        <!-- TECH PILLS -->
+        <div class="tech-section reveal" style="transition-delay: 0.2s">
+          <div class="tech-title">Tools & Technologies</div>
+          <div class="tech-groups">
+            <div class="tech-group">
+              <div class="tech-group-label">Frontend & Mobile</div>
+              <div class="tech-pills">
+                <span class="pill accent"
+                  ><i class="fab fa-react"></i> React</span
+                >
+                <span class="pill accent"
+                  ><i class="fab fa-html5"></i> HTML5</span
+                >
+                <span class="pill accent"
+                  ><i class="fab fa-css3-alt"></i> CSS3</span
+                >
+                <span class="pill accent"
+                  ><i class="fab fa-js"></i> JavaScript</span
+                >
+                <span class="pill accent"
+                  ><i class="fas fa-mobile-alt"></i> Flutter</span
+                >
+                <span class="pill accent"
+                  ><i class="fas fa-paint-brush"></i> Tailwind</span
+                >
+              </div>
+            </div>
+
+            <div class="tech-group">
+              <div class="tech-group-label">Backend & Databases</div>
+              <div class="tech-pills">
+                <span class="pill teal"
+                  ><i class="fab fa-node-js"></i> Node.js</span
+                >
+                <span class="pill teal"
+                  ><i class="fas fa-server"></i> Express</span
+                >
+                <span class="pill teal"
+                  ><i class="fas fa-database"></i> MySQL</span
+                >
+                <span class="pill teal"
+                  ><i class="fas fa-leaf"></i> MongoDB</span
+                >
+                <span class="pill teal"
+                  ><i class="fas fa-plug"></i> REST API</span
+                >
+                <span class="pill teal"
+                  ><i class="fas fa-lock"></i> JWT Auth</span
+                >
+              </div>
+            </div>
+
+            <div class="tech-group">
+              <div class="tech-group-label">Infrastructure & Tools</div>
+              <div class="tech-pills">
+                <span class="pill gold"
+                  ><i class="fas fa-network-wired"></i> Networking</span
+                >
+                <span class="pill gold"
+                  ><i class="fab fa-git-alt"></i> Git</span
+                >
+                <span class="pill gold"
+                  ><i class="fab fa-github"></i> GitHub</span
+                >
+                <span class="pill gold"
+                  ><i class="fab fa-linux"></i> Linux</span
+                >
+                <span class="pill gold"
+                  ><i class="fas fa-terminal"></i> CLI</span
+                >
+                <span class="pill gold"
+                  ><i class="fas fa-cloud"></i> Cloud Basics</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <p>© 2026 Pascal HARERIMANA — PH Co. Ltd | All Rights Reserved</p>
+    </footer>
+
+    <!-- WHATSAPP -->
+    <a
+      href="https://wa.me/250786281666?text=Hello%20Pascal%2C%20I%20found%20your%20portfolio%20and%20would%20like%20to%20connect."
+      class="whatsapp-float"
+      target="_blank"
+      rel="noopener"
+      aria-label="Chat on WhatsApp"
+    >
+      <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script>
+      /* ── Loader ── */
+      window.addEventListener("load", () => {
+        setTimeout(
+          () => document.getElementById("loader").classList.add("hidden"),
+          600,
+        );
+      });
+
+      /* ── Theme ── */
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById("themeToggle");
+      const icon = document.getElementById("themeIcon");
+      const saved = localStorage.getItem("ph-theme") || "dark";
+      root.setAttribute("data-theme", saved);
+      icon.className = saved === "dark" ? "fas fa-sun" : "fas fa-moon";
+      toggleBtn.addEventListener("click", () => {
+        const cur = root.getAttribute("data-theme");
+        const next = cur === "dark" ? "light" : "dark";
+        root.setAttribute("data-theme", next);
+        localStorage.setItem("ph-theme", next);
+        icon.className = next === "dark" ? "fas fa-sun" : "fas fa-moon";
+      });
+
+      /* ── Mobile nav ── */
+      const mt = document.getElementById("menu-toggle");
+      const nav = document.getElementById("main-nav");
+      mt.addEventListener("click", () => {
+        const open = nav.classList.toggle("open");
+        mt.setAttribute("aria-expanded", open);
+      });
+
+      /* ── Scroll reveal ── */
+      const reveals = document.querySelectorAll(".reveal");
+      const revealIO = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              revealIO.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      reveals.forEach((el) => revealIO.observe(el));
+
+      /* ── Skill bar animation ── */
+      const ANIM_DURATION = 1100;
+      const LOOP_INTERVAL = 6000;
+      const prefersReduced = window.matchMedia(
+        "(prefers-reduced-motion: reduce)",
+      ).matches;
+
+      const skillCards = Array.from(document.querySelectorAll(".skill-card"));
+      const items = skillCards.map((card) => ({
+        card,
+        fill: card.querySelector(".progress-fill"),
+        valEl: card.querySelector(".skill-val"),
+        track: card.querySelector(".progress-track"),
+        target: Math.min(100, Math.max(0, Number(card.dataset.percent) || 0)),
+        animated: false,
+      }));
+
+      function easeOutCubic(t) {
+        return 1 - Math.pow(1 - t, 3);
+      }
+
+      function animateBar(item, from, to, duration) {
+        const start = performance.now();
+        function step(now) {
+          const t = Math.min(1, (now - start) / duration);
+          const val = Math.round(from + (to - from) * easeOutCubic(t));
+          item.fill.style.width = val + "%";
+          item.valEl.textContent = val + "%";
+          item.track.setAttribute("aria-valuenow", val);
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }
+
+      function resetBar(item) {
+        item.fill.style.transition = "none";
+        item.fill.style.width = "0%";
+        item.valEl.textContent = "0%";
+        item.track.setAttribute("aria-valuenow", 0);
+      }
+
+      function runCycle() {
+        items.forEach((item, i) => {
+          resetBar(item);
+          setTimeout(
+            () => animateBar(item, 0, item.target, ANIM_DURATION),
+            i * 90,
+          );
+        });
+      }
+
+      if (prefersReduced) {
+        // static fill — no animation
+        items.forEach((item) => {
+          item.fill.style.width = item.target + "%";
+          item.valEl.textContent = item.target + "%";
+        });
+      } else {
+        // Trigger only when section enters viewport, then loop
+        const firstCard = skillCards[0];
+        const barIO = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((e) => {
+              if (e.isIntersecting) {
+                runCycle();
+                setInterval(runCycle, LOOP_INTERVAL);
+                barIO.unobserve(e.target);
+              }
+            });
+          },
+          { threshold: 0.2 },
+        );
+        if (firstCard) barIO.observe(firstCard);
+      }
+
+      /* ── Category filter ── */
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const cat = btn.dataset.cat;
+          skillCards.forEach((card) => {
+            const cats = card.dataset.cat || "";
+            const show = cat === "all" || cats.includes(cat);
+            card.style.transition = "opacity 0.35s ease, transform 0.35s ease";
+            if (show) {
+              card.style.opacity = "1";
+              card.style.transform = "translateY(0)";
+              card.style.display = "block";
+            } else {
+              card.style.opacity = "0";
+              card.style.transform = "translateY(12px)";
+              setTimeout(() => {
+                if (!cats.includes(cat) && cat !== "all")
+                  card.style.display = "none";
+              }, 350);
+            }
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
